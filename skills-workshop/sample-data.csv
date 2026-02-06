@@ -1,0 +1,16 @@
+Month,Department,Budget_Allocated,Actual_Spend,Revenue_Generated,New_Customers,Support_Tickets_Opened,Tickets_Resolved,Avg_Resolution_Days,Customer_Satisfaction,Employee_Count,Overtime_Pct,Training_Hours
+Oct-2025,Administration,95000,91200,0,0,12,11,1.5,4.6,18,5,42
+Oct-2025,Field Operations,210000,228500,0,0,89,72,3.8,3.9,45,18,28
+Oct-2025,Customer Service,125000,119800,0,0,342,318,2.1,4.2,32,8,35
+Oct-2025,Engineering,185000,198700,0,0,24,22,5.2,4.4,38,14,52
+Oct-2025,Sales & Marketing,155000,161300,485000,127,18,15,1.8,4.1,28,12,22
+Nov-2025,Administration,95000,93100,0,0,15,14,1.4,4.5,18,6,38
+Nov-2025,Field Operations,210000,241200,0,0,112,85,4.5,3.6,45,22,18
+Nov-2025,Customer Service,125000,132400,0,0,408,352,2.8,3.8,32,15,20
+Nov-2025,Engineering,185000,205300,0,0,31,26,6.1,4.3,38,19,45
+Nov-2025,Sales & Marketing,155000,148900,512000,143,22,19,2.0,4.0,28,10,25
+Dec-2025,Administration,95000,88400,0,0,10,10,1.2,4.7,18,3,48
+Dec-2025,Field Operations,210000,259800,0,0,145,98,5.8,3.2,45,28,12
+Dec-2025,Customer Service,125000,146200,0,0,487,389,3.5,3.4,32,24,15
+Dec-2025,Engineering,185000,213600,0,0,38,28,7.2,4.1,38,22,30
+Dec-2025,Sales & Marketing,155000,142100,558000,168,28,24,2.2,3.9,28,8,18

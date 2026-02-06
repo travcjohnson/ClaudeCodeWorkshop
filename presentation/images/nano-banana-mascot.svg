@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="800" height="800" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="800" fill="#ffffff"/>
+  <!-- Banana body -->
+  <ellipse cx="400" cy="440.00000000000006" rx="120" ry="250" fill="#FFD700"/>
+  <ellipse cx="400" cy="440.00000000000006" rx="80" ry="220" fill="#FFF44F"/>
+  <!-- Hard hat -->
+  <rect x="320" y="160" width="160" height="60" fill="#D97757" rx="10"/>
+  <rect x="300" y="208" width="200" height="20" fill="#D97757"/>
+  <!-- Face -->
+  <circle cx="360" cy="360" r="12" fill="#000000"/>
+  <circle cx="440" cy="360" r="12" fill="#000000"/>
+  <path d="M 370,416 Q 400,448.00000000000006 430,416"
+        stroke="#000000" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- Wrench -->
+  <rect x="480" y="480" width="80" height="15" fill="#808080" rx="5" transform="rotate(45 520 480)"/>
+  <text x="50%" y="95%" text-anchor="middle" fill="#606060" font-size="24" font-weight="bold">Nano Banana</text>
+</svg>

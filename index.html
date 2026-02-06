@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Workshop - Travis Johnson | AuraPath AI</title>
+    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #FDFCFB;
+            color: #1A1A1A;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .container { max-width: 800px; width: 100%; text-align: center; }
+        .logo { font-size: 3rem; margin-bottom: 0.5rem; }
+        h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .subtitle { color: #666; font-size: 1.1rem; margin-bottom: 2.5rem; }
+        .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+        .card {
+            background: white;
+            border: 1px solid #E5E5E5;
+            border-radius: 16px;
+            padding: 2rem 1.5rem;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s;
+            text-align: left;
+        }
+        .card:hover { border-color: #D97757; box-shadow: 0 8px 24px rgba(217,119,87,0.12); transform: translateY(-2px); }
+        .card.disabled { opacity: 0.4; pointer-events: none; }
+        .card.disabled:hover { border-color: #E5E5E5; box-shadow: none; transform: none; }
+        .card .coming-soon { display: inline-block; background: #eee; color: #999; font-size: 0.75rem; font-weight: 600; padding: 0.25rem 0.75rem; border-radius: 100px; margin-top: 0.75rem; margin-left: 0.5rem; }
+        .card-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+        .card h2 { font-size: 1.2rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .card p { color: #666; font-size: 0.9rem; line-height: 1.5; }
+        .card .badge {
+            display: inline-block;
+            background: #F5E6E1;
+            color: #D97757;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            margin-top: 0.75rem;
+        }
+        .footer { color: #999; font-size: 0.85rem; margin-top: 1rem; }
+        .footer a { color: #D97757; text-decoration: none; }
+        .footer a:hover { text-decoration: underline; }
+        @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">◇</div>
+        <h1>Claude Code Workshop</h1>
+        <p class="subtitle">Transform How You Work in 42 Minutes — Travis Johnson | AuraPath AI</p>
+        <div class="cards">
+            <a href="/presentation/" class="card">
+                <div class="card-icon">🎤</div>
+                <h2>Presentation Slides</h2>
+                <p>The live presentation deck for the 42-minute workshop. Arrow keys to navigate.</p>
+                <span class="badge">17 Slides</span>
+            </a>
+            <a href="/skills-workshop/" class="card">
+                <div class="card-icon">🛠️</div>
+                <h2>Workshop Companion</h2>
+                <p>Interactive follow-along page for students during the live workshop.</p>
+                <span class="badge">6 Activities</span>
+            </a>
+            <div class="card disabled">
+                <div class="card-icon">📚</div>
+                <h2>Full Course</h2>
+                <p>Complete self-paced teaching interface with all 6 modules, exercises, and reference materials.</p>
+                <span class="badge">6 Modules</span><span class="coming-soon">Coming Soon</span>
+            </div>
+            <div class="card disabled">
+                <div class="card-icon">📦</div>
+                <h2>Exercise Files</h2>
+                <p>Downloadable exercise files: meeting notes, stakeholder feedback, project reports.</p>
+                <span class="badge">17 Files</span><span class="coming-soon">Coming Soon</span>
+            </div>
+        </div>
+        <p class="footer"><a href="https://aurapathai.com">AuraPath AI</a> — AI Implementation for Growing Businesses</p>
+    </div>
+</body>
+</html>

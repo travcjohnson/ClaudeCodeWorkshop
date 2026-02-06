@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Course - Your AI Work Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #D97757;
+            --primary-light: #F5E6E1;
+            --secondary: #2D2D2D;
+            --bg: #FDFCFB;
+            --surface: #FFFFFF;
+            --text: #1A1A1A;
+            --text-muted: #666666;
+            --border: #E5E5E5;
+            --success: #4CAF50;
+            --success-light: #E8F5E9;
+            --warning: #FF9800;
+            --warning-light: #FFF3E0;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .course-meta {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .progress-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 16.66%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .help-btn {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            min-height: calc(100vh - 73px);
+        }
+
+        /* Left Sidebar - Navigation */
+        .sidebar-left {
+            position: sticky;
+            top: 89px;
+            height: calc(100vh - 105px);
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .nav-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .module-list {
+            list-style: none;
+        }
+
+        .module-item {
+            margin-bottom: 0.25rem;
+        }
+
+        .module-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+        }
+
+        .module-link:hover {
+            background: var(--bg);
+        }
+
+        .module-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .module-link.completed {
+            color: var(--success);
+        }
+
+        .module-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .module-link.active .module-number {
+            background: var(--primary);
+            color: white;
+        }
+
+        .module-link.completed .module-number {
+            background: var(--success);
+            color: white;
+        }
+
+        .module-status {
+            margin-left: auto;
+            font-size: 0.875rem;
+        }
+
+        .confidence-check {
+            background: var(--success-light);
+            border: 1px solid var(--success);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .confidence-title {
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .confidence-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .confidence-btn {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--border);
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8125rem;
+            transition: all 0.2s;
+        }
+
+        .confidence-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .confidence-btn.selected {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        /* Main Content Area */
+        .content-main {
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .lesson-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--primary-light) 0%, transparent 100%);
+        }
+
+        .lesson-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .lesson-subtitle {
+            color: var(--text-muted);
+            font-size: 1.0625rem;
+        }
+
+        .lesson-body {
+            padding: 2rem;
+        }
+
+        /* Analogy Box */
+        .analogy-box {
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFF3E0 100%);
+            border-left: 4px solid var(--warning);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .analogy-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #B7791F;
+        }
+
+        .analogy-text {
+            color: #744210;
+            font-size: 1rem;
+        }
+
+        /* Concept Cards */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .concept-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .concept-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .concept-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .concept-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        /* Step-by-Step Instructions */
+        .steps-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-list {
+            list-style: none;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--bg);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .step-item:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-content p {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+        }
+
+        /* Interactive Terminal */
+        .terminal-section {
+            background: #1E1E1E;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .terminal-header {
+            background: #2D2D2D;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #FF5F56; }
+        .terminal-dot.yellow { background: #FFBD2E; }
+        .terminal-dot.green { background: #27CA40; }
+
+        .terminal-title {
+            color: #999;
+            font-size: 0.8125rem;
+            margin-left: 0.5rem;
+        }
+
+        .terminal-body {
+            padding: 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9375rem;
+            color: #E0E0E0;
+            line-height: 1.8;
+        }
+
+        .terminal-prompt {
+            color: #27CA40;
+        }
+
+        .terminal-command {
+            color: #E0E0E0;
+        }
+
+        .terminal-comment {
+            color: #6A9955;
+        }
+
+        .terminal-output {
+            color: #9CDCFE;
+            margin: 0.5rem 0;
+        }
+
+        .try-it-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            transition: all 0.2s;
+        }
+
+        .try-it-btn:hover {
+            background: #C56A4B;
+            transform: translateY(-1px);
+        }
+
+        /* Exercise Area */
+        .exercise-section {
+            background: var(--success-light);
+            border: 1px solid var(--success);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .exercise-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.625rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .exercise-tasks {
+            list-style: none;
+        }
+
+        .exercise-task {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .exercise-task:last-child {
+            border-bottom: none;
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--success);
+            border-radius: 4px;
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .task-checkbox.checked {
+            background: var(--success);
+            color: white;
+        }
+
+        .task-text {
+            font-size: 0.9375rem;
+        }
+
+        /* Right Sidebar - Reference */
+        .sidebar-right {
+            position: sticky;
+            top: 89px;
+            height: calc(100vh - 105px);
+            overflow-y: auto;
+        }
+
+        .ref-section {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .ref-title {
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cheat-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cheat-item:last-child {
+            border-bottom: none;
+        }
+
+        .cheat-key {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            white-space: nowrap;
+            border: 1px solid var(--border);
+        }
+
+        .cheat-desc {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        .tip-box {
+            background: #E3F2FD;
+            border-left: 3px solid #2196F3;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.875rem;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #1565C0;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #0D47A1;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        /* Workshop Mode Toggle */
+        .workshop-mode {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            background: var(--surface);
+            border-radius: 50px;
+            padding: 0.5rem;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            gap: 0.25rem;
+            z-index: 100;
+        }
+
+        .mode-btn {
+            padding: 0.625rem 1rem;
+            border-radius: 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Navigation Footer */
+        .lesson-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+            background: white;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .nav-btn.primary:hover {
+            background: #C56A4B;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 260px 1fr;
+            }
+            .sidebar-right {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            .sidebar-left {
+                position: static;
+                height: auto;
+            }
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+            .progress-bar {
+                width: 120px;
+            }
+        }
+
+        /* Print styles for course handouts */
+        @media print {
+            .header, .sidebar-left, .sidebar-right, .workshop-mode {
+                display: none;
+            }
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .content-main {
+                box-shadow: none;
+            }
+        }
+
+        /* Accessibility */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        /* Focus styles */
+        *:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">◈</div>
+                <span>Claude Code Course</span>
+            </div>
+            <div class="course-meta">
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text">Module 1 of 6</span>
+                </div>
+                <button class="help-btn" onclick="showHelp()">
+                    <span>❓</span>
+                    <span>Need Help?</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar - Navigation -->
+        <aside class="sidebar-left">
+            <nav class="nav-section" aria-label="Course modules">
+                <h2 class="nav-title">Your Learning Path</h2>
+                <ul class="module-list" id="moduleList">
+                    <li class="module-item">
+                        <a href="#" class="module-link active" data-module="1">
+                            <span class="module-number">1</span>
+                            <span>Your First AI Conversation</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link" data-module="2">
+                            <span class="module-number">2</span>
+                            <span>Processing Files</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link" data-module="3">
+                            <span class="module-number">3</span>
+                            <span>Synthesizing Folders</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link" data-module="4">
+                            <span class="module-number">4</span>
+                            <span>Delegating to Parallel Agents</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link" data-module="5">
+                            <span class="module-number">5</span>
+                            <span>Building Project Memory</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link" data-module="6">
+                            <span class="module-number">6</span>
+                            <span>Your Daily AI Workflow</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="nav-section">
+                <h2 class="nav-title">Course Resources</h2>
+                <ul class="module-list">
+                    <li class="module-item">
+                        <a href="#" class="module-link">
+                            <span>📋</span>
+                            <span>Course Workbook (PDF)</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link">
+                            <span>📝</span>
+                            <span>Quick Reference Guide</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link">
+                            <span>💾</span>
+                            <span>Practice Files</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="confidence-check">
+                <div class="confidence-title">
+                    <span>✓</span>
+                    <span>How confident do you feel?</span>
+                </div>
+                <p style="font-size: 0.8125rem; color: var(--text-muted);">Track your progress through the course.</p>
+                <div class="confidence-buttons">
+                    <button class="confidence-btn" onclick="setConfidence(1)">🤔</button>
+                    <button class="confidence-btn" onclick="setConfidence(2)">🙂</button>
+                    <button class="confidence-btn" onclick="setConfidence(3)">😊</button>
+                    <button class="confidence-btn" onclick="setConfidence(4)">🤩</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content-main">
+            <!-- Content will be dynamically loaded here -->
+            <div id="moduleContent"></div>
+
+            <!-- Lesson Footer -->
+            <footer class="lesson-footer">
+                <button class="nav-btn" onclick="prevModule()" id="prevBtn" disabled>
+                    <span>←</span>
+                    <span>Previous</span>
+                </button>
+                <button class="nav-btn primary" onclick="nextModule()" id="nextBtn">
+                    <span>Next Module</span>
+                    <span>→</span>
+                </button>
+            </footer>
+        </main>
+
+        <!-- Right Sidebar - Quick Reference -->
+        <aside class="sidebar-right">
+            <div class="ref-section" id="quickRef">
+                <!-- Quick reference will be dynamically loaded -->
+            </div>
+
+            <div class="ref-section">
+                <h2 class="ref-title">
+                    <span>💬</span>
+                    <span>Example Prompts</span>
+                </h2>
+                <div class="cheat-item">
+                    <span class="cheat-desc">"What day is it today?"</span>
+                </div>
+                <div class="cheat-item">
+                    <span class="cheat-desc">"Tell me a fun fact"</span>
+                </div>
+                <div class="cheat-item">
+                    <span class="cheat-desc">"Read this file and summarize it"</span>
+                </div>
+            </div>
+
+            <div class="ref-section">
+                <div class="tip-box">
+                    <div class="tip-title">💡 Pro Tip</div>
+                    <p class="tip-text">Be specific! The more context you provide, the better Claude can help you.</p>
+                </div>
+            </div>
+
+            <div class="ref-section">
+                <h2 class="ref-title">
+                    <span>🚨</span>
+                    <span>Stuck? Try This</span>
+                </h2>
+                <ol style="font-size: 0.875rem; padding-left: 1.25rem; color: var(--text-muted);">
+                    <li style="margin-bottom: 0.5rem;">Press <strong>Escape</strong> to exit Claude</li>
+                    <li style="margin-bottom: 0.5rem;">Press <strong>Ctrl+C</strong> to cancel</li>
+                    <li style="margin-bottom: 0.5rem;">Type <code>/help</code> for commands</li>
+                    <li>Ask your learning buddy for help!</li>
+                </ol>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Workshop Mode Toggle -->
+    <div class="workshop-mode">
+        <button class="mode-btn active" onclick="setMode('learn')">📚 Learn</button>
+        <button class="mode-btn" onclick="setMode('practice')">✏️ Practice</button>
+        <button class="mode-btn" onclick="setMode('review')">🔖 Review</button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Module data for all 6 modules
+        const modules = {
+            1: {
+                title: "Your First AI Conversation",
+                subtitle: "Open the terminal, type claude, and watch what happens",
+                analogy: "Like having a <strong>skilled colleague who reads everything instantly</strong>. You ask questions, give instructions, and get immediate help—all in plain English. No coding required.",
+                concepts: [
+                    { icon: "💬", title: "Natural Language Interaction", desc: "Talk to Claude like a person, not a computer. Just say what you need." },
+                    { icon: "🛡️", title: "You're Always in Control", desc: "Claude can't do anything without your permission. You approve every action." },
+                    { icon: "🚫", title: "No Coding Required", desc: "You don't need to know how to code. Claude handles the technical stuff." },
+                    { icon: "👁️", title: "Full Context Awareness", desc: "Claude can see all your files and understand how they relate to each other." }
+                ],
+                steps: [
+                    { title: "Open Google Antigravity", desc: "Launch the Google Antigravity app (or your terminal). This is where you'll talk to Claude." },
+                    { title: "Open your terminal", desc: "Look for the terminal icon in Antigravity, or use Terminal (Mac) / Command Prompt (Windows)." },
+                    { title: "Type claude and press Enter", desc: "Claude will start up and greet you. You're now ready to ask anything." },
+                    { title: "Ask a simple question", desc: "Try: 'What day of the week is it?' Claude will answer immediately." }
+                ],
+                terminal: `<div><span class="terminal-prompt">$</span> <span class="terminal-command">claude</span></div>
+<div class="terminal-output" style="margin-top: 1rem;">
+Starting Claude...
+Connected to Claude Opus 4.6
+Ready to help! What would you like to know?
+</div>
+<div style="margin-top: 1rem;"><span class="terminal-prompt">➜</span> <span class="terminal-command">What day of the week is it?</span></div>
+<div class="terminal-output" style="margin-top: 0.5rem;">
+Today is Wednesday, February 5th, 2026.
+</div>
+<div style="margin-top: 1rem;" class="terminal-comment"># Claude responds instantly with the answer</div>`,
+                exercise: [
+                    "Launch Claude by typing <code>claude</code> in your terminal",
+                    "Ask Claude what day it is",
+                    "Ask Claude to tell you a fun fact about today",
+                    "Type <code>/help</code> to see what commands are available"
+                ],
+                quickRef: [
+                    { key: "claude", desc: "Start Claude" },
+                    { key: "Escape", desc: "Exit Claude" },
+                    { key: "/help", desc: "Show available commands" },
+                    { key: "Ctrl+C", desc: "Cancel current operation" }
+                ]
+            },
+            2: {
+                title: "Processing Files",
+                subtitle: "Turn messy documents into structured gold",
+                analogy: "Like having an <strong>assistant who reads a 45-minute meeting's notes in 6 seconds</strong> and gives you exactly what you need—decisions, action items, or a summary for Slack.",
+                concepts: [
+                    { icon: "📄", title: "File Processing", desc: "Claude can read any file (text, docs, spreadsheets) and extract what matters." },
+                    { icon: "📊", title: "Structured Output", desc: "Get exactly the format you need: bullet points, tables, summaries, or reports." },
+                    { icon: "🔄", title: "Format Flexibility", desc: "Ask for the same content in different formats—email, Slack, presentation slides." },
+                    { icon: "🎯", title: "The Pattern", desc: "Tell Claude: 'What I have' + 'What I need' = Magic happens." }
+                ],
+                steps: [
+                    { title: "Point Claude at a file", desc: "Use <code>@filename</code> to reference a file. Example: <code>@meeting-notes.md</code>" },
+                    { title: "Tell Claude what you need", desc: "Be specific: 'Create a structured summary with key decisions, action items with owners, and open questions.'" },
+                    { title: "Review the output", desc: "Claude will show you the processed result. Read it over." },
+                    { title: "Refine if needed", desc: "Not quite right? Say: 'Make it shorter' or 'Add urgency labels to action items.'" }
+                ],
+                terminal: `<div><span class="terminal-prompt">➜</span> <span class="terminal-command">claude "Read @meeting-notes.md and create a structured summary with key decisions, action items with owners, and open questions"</span></div>
+<div class="terminal-output" style="margin-top: 1rem;">
+Reading meeting-notes.md...
+
+## Key Decisions
+- Launch product beta on March 15th (approved by Sarah)
+- Budget increased to $50K for Q1 marketing
+- Weekly check-ins moved to Tuesdays 2pm
+
+## Action Items
+- Travis: Finalize landing page copy (Due: Feb 12)
+- Sarah: Get legal approval for terms (Due: Feb 8)
+- Team: Submit budget requests (Due: Feb 10)
+
+## Open Questions
+- What's the backup plan if beta has issues?
+- Do we need additional QA resources?
+</div>
+<div style="margin-top: 1rem;" class="terminal-comment"># Claude processed the entire file in seconds</div>`,
+                exercise: [
+                    "Process a sample meeting notes file using <code>@filename</code>",
+                    "Ask Claude to format the same content as a Slack message",
+                    "Try asking for a 2-sentence executive summary",
+                    "Compare your output with your learning buddy's"
+                ],
+                quickRef: [
+                    { key: "@filename", desc: "Reference a specific file" },
+                    { key: "Read and...", desc: "Common pattern for file processing" },
+                    { key: "Summarize", desc: "Ask for concise summaries" },
+                    { key: "Format as...", desc: "Get specific output formats" }
+                ]
+            },
+            3: {
+                title: "Synthesizing Folders",
+                subtitle: "Find patterns across multiple documents at once",
+                analogy: "Like a <strong>research analyst who reads 5 reports simultaneously</strong> and spots patterns you'd miss. What does everyone agree on? Where do they disagree? What's the common thread?",
+                concepts: [
+                    { icon: "📁", title: "Multi-File Analysis", desc: "Claude can read entire folders and understand relationships between files." },
+                    { icon: "🔍", title: "Pattern Recognition", desc: "Find themes, common issues, and trends across many documents." },
+                    { icon: "⚖️", title: "Agreement/Disagreement Detection", desc: "Claude spots where sources align or conflict." },
+                    { icon: "🔗", title: "Cross-Referencing", desc: "See how ideas from one file connect to another." }
+                ],
+                steps: [
+                    { title: "Point Claude at a folder", desc: "Tell Claude: 'Read all files in feedback/' or reference multiple files." },
+                    { title: "Ask for synthesis", desc: "'Synthesize common themes. What does everyone agree on? Where do they disagree?'" },
+                    { title: "Review the themes", desc: "Claude will group findings into categories and highlight patterns." },
+                    { title: "Go deeper on specifics", desc: "Ask: 'Tell me more about the pricing concerns' or 'Which files mention onboarding?'" }
+                ],
+                terminal: `<div><span class="terminal-prompt">➜</span> <span class="terminal-command">claude "Read all files in feedback/ and synthesize common themes. What does everyone agree on? Where do they disagree?"</span></div>
+<div class="terminal-output" style="margin-top: 1rem;">
+Reading 8 files from feedback/...
+
+## Common Themes (Agreement)
+✓ Everyone loves the speed of the platform
+✓ All customers want mobile app access
+✓ Pricing is seen as fair value
+
+## Points of Disagreement
+⚠ Enterprise customers want SSO, SMB customers don't care
+⚠ Mixed feedback on onboarding (some found it easy, others confusing)
+⚠ Feature priorities vary by industry
+
+## Surprising Pattern
+🔍 All healthcare customers mentioned compliance concerns,
+   but no other industries did.
+</div>
+<div style="margin-top: 1rem;" class="terminal-comment"># Claude found patterns across 8 files in seconds</div>`,
+                exercise: [
+                    "Synthesize a folder of feedback or meeting notes",
+                    "Compare your synthesis with your buddy's—did you get the same themes?",
+                    "Ask Claude to focus on a specific topic from the synthesis",
+                    "Try asking: 'Which file had the most positive sentiment?'"
+                ],
+                quickRef: [
+                    { key: "Read all files in...", desc: "Process entire folders" },
+                    { key: "Synthesize themes", desc: "Find common patterns" },
+                    { key: "What does everyone...", desc: "Find agreement/disagreement" },
+                    { key: "Which files mention...", desc: "Cross-reference topics" }
+                ]
+            },
+            4: {
+                title: "Delegating to Parallel Agents",
+                subtitle: "Process 8 files in 12 seconds instead of 2 hours",
+                analogy: "Like having <strong>8 analysts working simultaneously</strong>, each reading one project file and extracting key findings. They all finish at once, then combine their work into one executive summary.",
+                concepts: [
+                    { icon: "🚀", title: "Parallel Processing", desc: "Claude can spawn multiple 'agents' that work on different files at the same time." },
+                    { icon: "🤖", title: "Subagents", desc: "Each agent is a specialist focused on one task. They work independently." },
+                    { icon: "⚡", title: "Scale Without Effort", desc: "What would take you hours happens in seconds. No extra work from you." },
+                    { icon: "📋", title: "Executive Summaries", desc: "All the agent work gets combined into one coherent report for you." }
+                ],
+                steps: [
+                    { title: "Point Claude at many files", desc: "Tell Claude: 'Read all files in projects/' or list specific files." },
+                    { title: "Tell Claude to use subagents", desc: "Say: 'Use subagents to analyze each file simultaneously.'" },
+                    { title: "Watch the magic happen", desc: "You'll see Claude spawn multiple agents, each working on one file. They'll finish quickly." },
+                    { title: "Review the combined output", desc: "Claude will merge all the findings into one summary for you." }
+                ],
+                terminal: `<div><span class="terminal-prompt">➜</span> <span class="terminal-command">claude "Use subagents to analyze each file in projects/ simultaneously. Extract key findings, risks, and next steps. Combine into one executive summary."</span></div>
+<div class="terminal-output" style="margin-top: 1rem;">
+Spawning 8 subagents for parallel analysis...
+
+Agent 1: project-alpha.md ✓
+Agent 2: project-beta.md ✓
+Agent 3: project-gamma.md ✓
+Agent 4: project-delta.md ✓
+Agent 5: project-epsilon.md ✓
+Agent 6: project-zeta.md ✓
+Agent 7: project-theta.md ✓
+Agent 8: project-omega.md ✓
+
+All agents complete. Combining findings...
+
+## Executive Summary
+8 projects analyzed in 12 seconds.
+
+**Key Findings:**
+- 6 of 8 projects on track for Q1 delivery
+- 2 projects (Delta, Theta) flagged for budget concerns
+
+**Top Risks:**
+- Resource allocation conflict between Beta and Gamma
+- Compliance review pending for Epsilon
+
+**Recommended Next Steps:**
+1. Reallocate 2 engineers from Omega to Delta
+2. Expedite Epsilon compliance review
+3. Schedule Beta/Gamma resource planning meeting
+</div>
+<div style="margin-top: 1rem;" class="terminal-comment"># 8 files processed simultaneously—seconds, not hours</div>`,
+                exercise: [
+                    "Watch a live demo of subagent processing (instructor will show)",
+                    "Understand the pattern: 'Use subagents' + task + 'combine into summary'",
+                    "Discuss with your buddy: What would you use this for at work?",
+                    "Identify 3 scenarios in your job where parallel processing would help"
+                ],
+                quickRef: [
+                    { key: "Use subagents to...", desc: "Trigger parallel processing" },
+                    { key: "Analyze each file...", desc: "Process multiple files at once" },
+                    { key: "Combine into...", desc: "Merge results into one output" },
+                    { key: "Extract... from...", desc: "Pull specific data from many files" }
+                ]
+            },
+            5: {
+                title: "Building Project Memory",
+                subtitle: "Teach Claude who you are so it never forgets",
+                analogy: "Like <strong>training a new assistant on your preferences</strong>, role, and workflows. Once it knows you're a PM who likes bullet points and hates jargon, it remembers forever. You only explain once.",
+                concepts: [
+                    { icon: "📝", title: "CLAUDE.md File", desc: "A special file where you teach Claude about yourself, your work, and your preferences." },
+                    { icon: "🧠", title: "Persistent Context", desc: "Claude reads this file every time you start. It remembers who you are." },
+                    { icon: "🤝", title: "Personal AI Assistant", desc: "Claude adapts to your communication style, role, and recurring tasks." },
+                    { icon: "🔄", title: "Workflow Memory", desc: "Save prompts you use often. Claude learns your patterns." }
+                ],
+                steps: [
+                    { title: "Create your CLAUDE.md file", desc: "Ask Claude: 'Help me create a CLAUDE.md file.' It will guide you." },
+                    { title: "Answer Claude's questions", desc: "Claude will ask about your role, company, communication style, and recurring work." },
+                    { title: "Review the generated file", desc: "Claude creates the file for you. Read it and make sure it's accurate." },
+                    { title: "Use it going forward", desc: "Every time you start Claude, it reads this file and remembers your context." }
+                ],
+                terminal: `<div><span class="terminal-prompt">➜</span> <span class="terminal-command">claude "Help me create a CLAUDE.md file. Ask me about my role, company, communication style, and recurring work."</span></div>
+<div class="terminal-output" style="margin-top: 1rem;">
+I'll help you create your personal CLAUDE.md file. Let me ask a few questions:
+
+1. What's your role/title?
+2. What company/industry are you in?
+3. What are your top 3 recurring tasks?
+4. How do you prefer to receive information? (e.g., bullet points, paragraphs, tables)
+5. Any terms or jargon you want me to avoid or prefer?
+
+Once you answer, I'll generate your CLAUDE.md file.
+</div>
+<div style="margin-top: 1rem;"><span class="terminal-prompt">➜</span> <span class="terminal-command">I'm a Product Manager at SaaS Inc. Top tasks: writing PRDs, synthesizing feedback, stakeholder updates. I prefer bullet points. Avoid corporate jargon.</span></div>
+<div class="terminal-output" style="margin-top: 0.5rem;">
+Perfect! I've created ~/.claude/CLAUDE.md with your preferences.
+
+From now on, I'll:
+- Format everything in bullet points
+- Avoid corporate jargon
+- Remember you're a PM focused on PRDs, feedback, and updates
+- Tailor my help to SaaS product workflows
+
+You can edit this file anytime to update your preferences.
+</div>
+<div style="margin-top: 1rem;" class="terminal-comment"># Claude now remembers your context forever</div>`,
+                exercise: [
+                    "Create your own CLAUDE.md file by asking Claude for help",
+                    "Test that Claude remembers your context—ask it about your role",
+                    "Update the file with a specific preference (e.g., 'always use tables for comparisons')",
+                    "Share with your buddy: What did you include in your CLAUDE.md?"
+                ],
+                quickRef: [
+                    { key: "~/.claude/CLAUDE.md", desc: "Location of your memory file" },
+                    { key: "Help me create CLAUDE.md", desc: "Set up your personal context" },
+                    { key: "Update my preferences", desc: "Modify your memory file" },
+                    { key: "Remember that I...", desc: "Add new preferences on the fly" }
+                ]
+            },
+            6: {
+                title: "Your Daily AI Workflow",
+                subtitle: "Integrate Claude into your actual Monday morning",
+                analogy: "Like a <strong>trusted colleague who's always available</strong>, knows your work, and never gets tired. Your Monday morning starts with: 'Claude, what did I work on Friday? What's my priority today?'",
+                concepts: [
+                    { icon: "🌅", title: "The Monday Morning Prompt", desc: "Start your week by asking Claude to recap and plan. It becomes a ritual." },
+                    { icon: "💡", title: "Building Prompt Habits", desc: "Save the prompts that work for you. Build your personal AI toolkit." },
+                    { icon: "⚖️", title: "When to Use AI vs. Not", desc: "Learn which tasks benefit from AI and which are faster to do yourself." },
+                    { icon: "📈", title: "Growing Your Skills", desc: "As you use Claude more, you'll get better at asking for what you need." }
+                ],
+                steps: [
+                    { title: "Identify your first real task", desc: "Pick something you actually need to do this week—meeting prep, email drafting, data review." },
+                    { title: "Write your Monday morning prompt", desc: "Create a prompt you'll use every Monday: 'Recap last week, suggest priorities for today.'" },
+                    { title: "Build a prompt library", desc: "Save your best prompts. Keep them in a note or in your CLAUDE.md file." },
+                    { title: "Reflect on what works", desc: "After a week, ask yourself: What saved time? What didn't? Adjust your approach." }
+                ],
+                terminal: `<div><span class="terminal-prompt">➜</span> <span class="terminal-command">claude "Recap what I worked on last Friday and suggest 3 priorities for today. Check if any deadlines are coming up."</span></div>
+<div class="terminal-output" style="margin-top: 1rem;">
+## Last Friday
+You worked on:
+- Finalized Q1 roadmap presentation (completed)
+- Reviewed customer feedback for feature X (completed)
+- Started draft PRD for mobile app (in progress)
+
+## Today's Priorities
+1. **Complete mobile app PRD** (due Wednesday)
+2. **Prep for stakeholder meeting tomorrow** (2pm)
+3. **Review budget requests from engineering** (deadline Friday)
+
+## Upcoming Deadlines
+⚠ Mobile app PRD due Wed Feb 7
+⚠ Budget review meeting Fri Feb 9
+✓ Q1 roadmap locked (completed)
+</div>
+<div style="margin-top: 1rem;" class="terminal-comment"># Your AI assistant knows your work and helps you prioritize</div>`,
+                exercise: [
+                    "Write your personal 'Monday morning prompt' and test it with Claude",
+                    "Identify 3 real tasks from your work this week to try with Claude",
+                    "Create a mini prompt library with 3-5 prompts you'll actually use",
+                    "Reflect with your buddy: What will you try first when you get back to work?"
+                ],
+                quickRef: [
+                    { key: "Recap what I...", desc: "Review past work and context" },
+                    { key: "Suggest priorities...", desc: "Get help planning your day" },
+                    { key: "Prep for...", desc: "Get meeting briefs or talking points" },
+                    { key: "Review my...", desc: "Ask Claude to check your work" },
+                    { key: "Help me draft...", desc: "Start emails, docs, or messages" }
+                ]
+            }
+        };
+
+        let currentModule = 1;
+
+        function loadModule(moduleNum) {
+            const module = modules[moduleNum];
+            if (!module) return;
+
+            currentModule = moduleNum;
+
+            // Update header progress
+            document.querySelector('.progress-text').textContent = `Module ${moduleNum} of 6`;
+            document.getElementById('progressFill').style.width = `${(moduleNum / 6) * 100}%`;
+
+            // Build module content
+            const content = `
+                <header class="lesson-header">
+                    <span class="lesson-badge">Module ${moduleNum} of 6</span>
+                    <h1 class="lesson-title">${module.title}</h1>
+                    <p class="lesson-subtitle">${module.subtitle}</p>
+                </header>
+
+                <div class="lesson-body">
+                    <!-- Analogy Box -->
+                    <div class="analogy-box">
+                        <div class="analogy-header">
+                            <span>💡</span>
+                            <span>Think of it this way...</span>
+                        </div>
+                        <p class="analogy-text">${module.analogy}</p>
+                    </div>
+
+                    <!-- Key Concepts -->
+                    <h2 class="section-title">
+                        <span>🎯</span>
+                        <span>What You'll Learn</span>
+                    </h2>
+                    <div class="concept-grid">
+                        ${module.concepts.map(c => `
+                            <div class="concept-card">
+                                <div class="concept-icon">${c.icon}</div>
+                                <h3 class="concept-title">${c.title}</h3>
+                                <p class="concept-desc">${c.desc}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- Step-by-Step -->
+                    <div class="steps-section">
+                        <h2 class="section-title">
+                            <span>📋</span>
+                            <span>Step-by-Step Process</span>
+                        </h2>
+                        <ol class="step-list">
+                            ${module.steps.map((s, i) => `
+                                <li class="step-item">
+                                    <span class="step-number">${i + 1}</span>
+                                    <div class="step-content">
+                                        <h4>${s.title}</h4>
+                                        <p>${s.desc}</p>
+                                    </div>
+                                </li>
+                            `).join('')}
+                        </ol>
+                    </div>
+
+                    <!-- Interactive Terminal -->
+                    <h2 class="section-title">
+                        <span>💻</span>
+                        <span>See It In Action</span>
+                    </h2>
+                    <div class="terminal-section" role="region" aria-label="Code example">
+                        <div class="terminal-header">
+                            <span class="terminal-dot red"></span>
+                            <span class="terminal-dot yellow"></span>
+                            <span class="terminal-dot green"></span>
+                            <span class="terminal-title">Terminal — claude</span>
+                        </div>
+                        <div class="terminal-body">${module.terminal}</div>
+                    </div>
+
+                    <button class="try-it-btn" onclick="copyToClipboard()">
+                        <span>📋</span>
+                        <span>Copy This Command</span>
+                    </button>
+
+                    <!-- Exercise -->
+                    <div class="exercise-section" style="margin-top: 2rem;">
+                        <div class="exercise-header">
+                            <span>✏️</span>
+                            <h3 class="exercise-title">Hands-On Exercise</h3>
+                            <span class="exercise-badge">10 minutes</span>
+                        </div>
+                        <p style="margin-bottom: 1rem;">Try these tasks to build your confidence:</p>
+                        <ul class="exercise-tasks">
+                            ${module.exercise.map(e => `
+                                <li class="exercise-task">
+                                    <span class="task-checkbox" onclick="toggleTask(this)"></span>
+                                    <span class="task-text">${e}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('moduleContent').innerHTML = content;
+
+            // Update quick reference
+            const quickRefHTML = `
+                <h2 class="ref-title">
+                    <span>⌨️</span>
+                    <span>Quick Commands</span>
+                </h2>
+                ${module.quickRef.map(r => `
+                    <div class="cheat-item">
+                        <code class="cheat-key">${r.key}</code>
+                        <span class="cheat-desc">${r.desc}</span>
+                    </div>
+                `).join('')}
+            `;
+            document.getElementById('quickRef').innerHTML = quickRefHTML;
+
+            // Update navigation
+            document.querySelectorAll('.module-link').forEach(link => {
+                link.classList.remove('active');
+                if (parseInt(link.dataset.module) === moduleNum) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Update footer buttons
+            document.getElementById('prevBtn').disabled = moduleNum === 1;
+            if (moduleNum === 6) {
+                document.getElementById('nextBtn').innerHTML = '<span>Finish Course</span><span>🎉</span>';
+            } else {
+                document.getElementById('nextBtn').innerHTML = '<span>Next Module</span><span>→</span>';
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Module navigation
+        document.querySelectorAll('.module-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const moduleNum = parseInt(link.dataset.module);
+                if (moduleNum) {
+                    loadModule(moduleNum);
+                }
+            });
+        });
+
+        function nextModule() {
+            if (currentModule < 6) {
+                loadModule(currentModule + 1);
+            } else {
+                showToast('🎉 Congratulations! You\'ve completed the course!');
+            }
+        }
+
+        function prevModule() {
+            if (currentModule > 1) {
+                loadModule(currentModule - 1);
+            }
+        }
+
+        // Task checkbox toggle
+        function toggleTask(checkbox) {
+            checkbox.classList.toggle('checked');
+            if (checkbox.classList.contains('checked')) {
+                checkbox.innerHTML = '✓';
+            } else {
+                checkbox.innerHTML = '';
+            }
+        }
+
+        // Confidence buttons
+        function setConfidence(level) {
+            document.querySelectorAll('.confidence-btn').forEach((btn, i) => {
+                btn.classList.toggle('selected', i < level);
+            });
+        }
+
+        // Mode switching
+        function setMode(mode) {
+            document.querySelectorAll('.mode-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase().includes(mode)) {
+                    btn.classList.add('active');
+                }
+            });
+            const labels = { learn: 'Learn Mode — Full lesson content', practice: 'Practice Mode — Hands-on exercises', review: 'Review Mode — Quick reference summary' };
+            showToast(labels[mode] || 'Mode switched');
+        }
+
+        // Copy to clipboard
+        function copyToClipboard() {
+            const terminalText = document.querySelector('.terminal-body').innerText;
+            navigator.clipboard.writeText(terminalText).then(() => {
+                showToast('✓ Command copied to clipboard!');
+            });
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Help modal
+        function showHelp() {
+            showToast('Need help? Check the Quick Commands on the right, or ask your learning buddy!');
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' && e.ctrlKey) {
+                nextModule();
+            } else if (e.key === 'ArrowLeft' && e.ctrlKey) {
+                prevModule();
+            }
+        });
+
+        // Load first module on page load
+        loadModule(1);
+    </script>
+</body>
+</html>

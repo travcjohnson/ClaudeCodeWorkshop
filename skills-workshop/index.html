@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Workshop - Transform How You Work in 42 Minutes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #D97757;
+            --primary-light: #F5E6E1;
+            --secondary: #2D2D2D;
+            --bg: #FDFCFB;
+            --surface: #FFFFFF;
+            --text: #1A1A1A;
+            --text-muted: #666666;
+            --border: #E5E5E5;
+            --success: #4CAF50;
+            --success-light: #E8F5E9;
+            --warning: #FF9800;
+            --warning-light: #FFF3E0;
+            --shadow: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-lg: 0 4px 20px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow);
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--text);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .workshop-meta {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .progress-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 20%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .help-notification {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.875rem;
+        }
+
+        .main-container {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 280px 1fr 320px;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            min-height: calc(100vh - 73px);
+        }
+
+        .sidebar-left {
+            position: sticky;
+            top: 89px;
+            height: calc(100vh - 105px);
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .nav-title {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .module-list {
+            list-style: none;
+        }
+
+        .module-item {
+            margin-bottom: 0.25rem;
+        }
+
+        .module-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            text-decoration: none;
+            color: var(--text);
+            font-size: 0.9375rem;
+            transition: all 0.2s;
+        }
+
+        .module-link:hover {
+            background: var(--bg);
+        }
+
+        .module-link.active {
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .module-number {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .module-link.active .module-number {
+            background: var(--primary);
+            color: white;
+        }
+
+        .content-main {
+            background: var(--surface);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .lesson-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--primary-light) 0%, transparent 100%);
+        }
+
+        .lesson-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--primary);
+            color: white;
+            padding: 0.375rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .lesson-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            line-height: 1.3;
+        }
+
+        .lesson-subtitle {
+            color: var(--text-muted);
+            font-size: 1.0625rem;
+        }
+
+        .lesson-body {
+            padding: 2rem;
+        }
+
+        .analogy-box {
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFF3E0 100%);
+            border-left: 4px solid var(--warning);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .analogy-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: #B7791F;
+        }
+
+        .analogy-text {
+            color: #744210;
+            font-size: 1rem;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .concept-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem;
+        }
+
+        .concept-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-light);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .concept-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .concept-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .steps-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .step-list {
+            list-style: none;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--bg);
+            border-radius: 10px;
+            margin-bottom: 0.75rem;
+            border: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .step-item:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .step-content p {
+            color: var(--text-muted);
+            font-size: 0.9375rem;
+        }
+
+        .terminal-section {
+            background: #1E1E1E;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .terminal-header {
+            background: #2D2D2D;
+            padding: 0.75rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .terminal-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .terminal-dot.red { background: #FF5F56; }
+        .terminal-dot.yellow { background: #FFBD2E; }
+        .terminal-dot.green { background: #27CA40; }
+
+        .terminal-title {
+            color: #999;
+            font-size: 0.8125rem;
+            margin-left: 0.5rem;
+        }
+
+        .terminal-body {
+            padding: 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.875rem;
+            color: #E0E0E0;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .terminal-prompt {
+            color: #27CA40;
+        }
+
+        .terminal-label {
+            color: #27CA40;
+            font-weight: 500;
+        }
+
+        .terminal-ai-label {
+            color: #D97757;
+            font-weight: 500;
+        }
+
+        .terminal-output {
+            color: #9CDCFE;
+            margin: 0.5rem 0;
+        }
+
+        .terminal-comment {
+            color: #6A9955;
+        }
+
+        .try-it-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            transition: all 0.2s;
+        }
+
+        .try-it-btn:hover {
+            background: #C56A4B;
+            transform: translateY(-1px);
+        }
+
+        .exercise-section {
+            background: var(--success-light);
+            border: 1px solid var(--success);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .exercise-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .exercise-badge {
+            background: var(--success);
+            color: white;
+            padding: 0.25rem 0.625rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .exercise-tasks {
+            list-style: none;
+        }
+
+        .exercise-task {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .exercise-task:last-child {
+            border-bottom: none;
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--success);
+            border-radius: 4px;
+            flex-shrink: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2px;
+        }
+
+        .task-checkbox.checked {
+            background: var(--success);
+            color: white;
+        }
+
+        .task-text {
+            font-size: 0.9375rem;
+        }
+
+        .sidebar-right {
+            position: sticky;
+            top: 89px;
+            height: calc(100vh - 105px);
+            overflow-y: auto;
+        }
+
+        .ref-section {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 1rem;
+        }
+
+        .ref-title {
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cheat-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cheat-item:last-child {
+            border-bottom: none;
+        }
+
+        .cheat-key {
+            font-family: 'JetBrains Mono', monospace;
+            background: var(--bg);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            white-space: nowrap;
+            border: 1px solid var(--border);
+        }
+
+        .cheat-desc {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+
+        .tip-box {
+            background: #E3F2FD;
+            border-left: 3px solid #2196F3;
+            padding: 1rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.875rem;
+        }
+
+        .tip-title {
+            font-weight: 600;
+            color: #1565C0;
+            margin-bottom: 0.25rem;
+        }
+
+        .tip-text {
+            color: #0D47A1;
+        }
+
+        .lesson-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border);
+            background: var(--bg);
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid var(--border);
+            background: white;
+        }
+
+        .nav-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .nav-btn.primary {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .nav-btn.primary:hover {
+            background: #C56A4B;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .nav-btn:disabled:hover {
+            border-color: var(--border);
+            background: white;
+        }
+
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 260px 1fr;
+            }
+            .sidebar-right {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+            .sidebar-left {
+                position: static;
+                height: auto;
+            }
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+            .progress-bar {
+                width: 120px;
+            }
+        }
+
+        @media print {
+            .header, .sidebar-left, .sidebar-right {
+                display: none;
+            }
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+            .content-main {
+                box-shadow: none;
+            }
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        *:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">&#9672;</div>
+                <span>Claude Code Workshop</span>
+            </div>
+            <div class="workshop-meta">
+                <div class="progress-indicator">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">Module 1 of 6</span>
+                </div>
+                <div class="help-notification">Stuck? Ask your buddy, then raise your hand</div>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar-left">
+            <nav class="nav-section" aria-label="Workshop activities">
+                <h2 class="nav-title">Your Workshop Path</h2>
+                <ul class="module-list" id="moduleList">
+                    <li class="module-item">
+                        <a href="#" class="module-link active" data-module="1">
+                            <span class="module-number">1</span>
+                            <span>Welcome &amp; Setup</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link" data-module="2">
+                            <span class="module-number">2</span>
+                            <span>Stakeholder Updates</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link" data-module="3">
+                            <span class="module-number">3</span>
+                            <span>Market Research Report</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link" data-module="4">
+                            <span class="module-number">4</span>
+                            <span>Data Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link" data-module="5">
+                            <span class="module-number">5</span>
+                            <span>Your AI Plugin Toolkit</span>
+                        </a>
+                    </li>
+                    <li class="module-item">
+                        <a href="#" class="module-link" data-module="6">
+                            <span class="module-number">6</span>
+                            <span>What&apos;s Next</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="content-main">
+            <header class="lesson-header">
+                <span class="lesson-badge" id="lessonBadge">Setup - 5 Minutes</span>
+                <h1 class="lesson-title" id="lessonTitle">Setup & Welcome</h1>
+                <p class="lesson-subtitle" id="lessonSubtitle">Get ready to transform how you work with AI</p>
+            </header>
+
+            <div class="lesson-body" id="lessonBody">
+                <!-- Content injected by JavaScript -->
+            </div>
+
+            <footer class="lesson-footer">
+                <button class="nav-btn" id="prevBtn" onclick="prevModule()" disabled>
+                    <span>&#8592;</span>
+                    <span>Previous</span>
+                </button>
+                <button class="nav-btn primary" id="nextBtn" onclick="nextModule()">
+                    <span>Next Activity</span>
+                    <span>&#8594;</span>
+                </button>
+            </footer>
+        </main>
+
+        <aside class="sidebar-right" id="sidebarRight">
+            <!-- Content injected by JavaScript -->
+        </aside>
+    </div>
+
+    <script>
+        const modules = {
+            1: {
+                badge: "Setup - 10 Minutes",
+                title: "Welcome: Your AI Skills Workshop",
+                subtitle: "4 hands-on activities that show you what AI can actually do for your work",
+                analogy: 'Today you\'ll experience AI not as a chatbot, but as a <strong>skilled colleague</strong> who can write polished documents, research markets live, analyze data, and generate real files you can share. Think of it like test-driving a car \u2014 you don\'t need to understand the engine, you just need to feel the steering wheel.',
+                concepts: [
+                    { icon: "\ud83d\udcdd", title: "AI as Writer", desc: "Turn messy notes into polished documents tailored to any audience." },
+                    { icon: "\ud83d\udd0d", title: "AI as Researcher", desc: "Watch AI search the web and build you a real report file." },
+                    { icon: "\ud83d\udcca", title: "AI as Data Analyst", desc: "Drop in a spreadsheet, get an interactive HTML dashboard." },
+                    { icon: "\ud83d\udd0c", title: "50+ AI Skills", desc: "Install Anthropic\u2019s knowledge-work plugins and unlock skills for every role." }
+                ],
+                steps: [
+                    { title: "Step 1: Verify your tools are installed", desc: "<strong>Google Antigravity</strong> (VS Code fork): Open the app. If you see a code editor, you\u2019re good.<br><br><strong>Claude Code CLI</strong>: Open a terminal inside Antigravity (Ctrl+` or Cmd+`) and type: <code>claude --version</code><br>You should see a version number. If not, run: <code>npm install -g @anthropic-ai/claude-code</code><br><br><strong>Claude subscription</strong>: You need Claude Pro ($20/mo) or Max ($100/mo). Verify at <a href=\"https://claude.ai/settings\" target=\"_blank\">claude.ai/settings</a>.<br><br><em>Corporate device and can\u2019t install?</em> Pair up with someone who has it running \u2014 you\u2019ll still learn everything." },
+                    { title: "Step 2: Test that Claude Code works", desc: "In your terminal, run this quick test:<br><br><code>claude \"What day of the week is it?\"</code><br><br>Claude should respond with today\u2019s day. If it asks you to log in, follow the prompts to authenticate with your Anthropic account." },
+                    { title: "Step 3: Install the workshop plugins", desc: "These plugins give Claude specialized knowledge for each activity. Choose your path:<br><br><strong>Option A \u2014 Claude Code (Terminal):</strong><br>Run these 4 commands in your terminal:<br><code>claude plugin marketplace add anthropics/knowledge-work-plugins</code><br><code>claude plugin install product-management@knowledge-work-plugins</code><br><code>claude plugin install sales@knowledge-work-plugins</code><br><code>claude plugin install data@knowledge-work-plugins</code><br><br><strong>Option B \u2014 Need help?</strong><br>Paste this link into Claude and say <em>\u201cHelp me install these plugins\u201d</em>:<br><code>https://github.com/anthropics/knowledge-work-plugins</code><br>Claude will walk you through the installation step by step." },
+                    { title: "Step 4: Download the sample data", desc: "For Activity 3 (data dashboard), we\u2019ll use a sales dataset. Run this in your terminal to download it:<br><br><code>curl -o sales_data.csv https://raw.githubusercontent.com/Kianoush-h/Analysis-of-Sales-Data/master/data/sales_data_sample.csv</code><br><br>This grabs a 2,823-row sales dataset with revenue, customers, territories, and product lines. If you brought your own spreadsheet \u2014 even better." }
+                ],
+                copyPrompt: "claude --version\nclaude \"What day of the week is it?\"\nclaude plugin marketplace add anthropics/knowledge-work-plugins\nclaude plugin install product-management@knowledge-work-plugins\nclaude plugin install sales@knowledge-work-plugins\nclaude plugin install data@knowledge-work-plugins",
+                terminalTitle: "Terminal \u2014 Verify Your Setup",
+                terminal: '<div><span class="terminal-label">$</span> claude --version</div><div class="terminal-output" style="margin-top: 0.5rem;">claude v1.0.16</div><div style="margin-top: 1rem;"><span class="terminal-label">$</span> claude "What day of the week is it?"</div><div class="terminal-output" style="margin-top: 0.5rem;">Today is Thursday!</div><div style="margin-top: 1rem;"><span class="terminal-label">$</span> claude plugin marketplace add anthropics/knowledge-work-plugins</div><div class="terminal-output" style="margin-top: 0.5rem;">Added marketplace: anthropics/knowledge-work-plugins</div><div style="margin-top: 1rem;"><span class="terminal-label">$</span> claude plugin install product-management@knowledge-work-plugins</div><div class="terminal-output" style="margin-top: 0.5rem;">Installed: product-management (6 skills, 6 commands)</div><div style="margin-top: 1rem;"><span class="terminal-label">$</span> claude plugin install sales@knowledge-work-plugins</div><div class="terminal-output" style="margin-top: 0.5rem;">Installed: sales (6 skills, 3 commands)</div><div style="margin-top: 1rem;"><span class="terminal-label">$</span> claude plugin install data@knowledge-work-plugins</div><div class="terminal-output" style="margin-top: 0.5rem;">Installed: data (7 skills, 6 commands)</div>',
+                exerciseBadge: "5 minutes",
+                exercise: [
+                    "Open Antigravity and launch the terminal (Ctrl+` or Cmd+`)",
+                    "Run: claude --version (confirm you see a version number)",
+                    "Run: claude \"What day of the week is it?\" (confirm Claude responds)",
+                    "Run the plugin install commands from Step 3 above",
+                    "Download sample-data.csv (or have your own spreadsheet ready)"
+                ],
+                quickRef: [
+                    { key: "claude --version", desc: "Verify Claude Code is installed" },
+                    { key: "claude plugin install", desc: "Install a knowledge-work plugin" },
+                    { key: "Ctrl+` or Cmd+`", desc: "Toggle terminal in Antigravity" },
+                    { key: "Attach file (paperclip)", desc: "Upload documents, spreadsheets, images" }
+                ],
+                tipTitle: "Troubleshooting",
+                tipText: "<strong>\"claude\" command not found?</strong> Run: <code>npm install -g @anthropic-ai/claude-code</code><br><br><strong>\"npm\" not found?</strong> You need Node.js first. Download from <a href=\"https://nodejs.org\" target=\"_blank\">nodejs.org</a> (LTS version).<br><br><strong>Plugin install fails?</strong> Try Option C: paste the GitHub link into Claude and say \"help me install these plugins.\"<br><br><strong>Corporate device?</strong> Pair up with a neighbor \u2014 you\u2019ll follow along and still learn the skills."
+            },
+            2: {
+                badge: "Activity 1 - 15 Minutes",
+                title: "Turn Messy Notes into Polished Updates",
+                subtitle: "Same input, 3 different outputs tailored to 3 different audiences",
+                analogy: 'Every week, people spend hours reformatting the same information for different audiences. The exec team wants a 200-word summary. Engineering wants technical details. Customers want plain English. What if you could paste your messy notes once and get <strong>all three versions in 60 seconds</strong>?',
+                concepts: [
+                    { icon: "\ud83d\udcdd", title: "One Input, Three Outputs", desc: "Paste messy notes once. Get an exec summary, an engineering update, and a customer announcement." },
+                    { icon: "\ud83c\udfad", title: "Audience Adaptation", desc: "Each output is tailored: different tone, different detail level, different emphasis." },
+                    { icon: "\u26a1", title: "60 Seconds", desc: "What takes 45 minutes of rewriting happens in under a minute." },
+                    { icon: "\ud83d\udd04", title: "Infinitely Adjustable", desc: "Don\u2019t like the tone? Say \u2018make it more formal\u2019 or \u2018add more detail on the timeline.\u2019" }
+                ],
+                steps: [
+                    { title: "Copy the sample meeting notes", desc: "Copy these rough notes (or use your own from a recent meeting):<br><br><em>\u201cQ4 planning meeting - talked about budget, Sarah said we need to increase infra spend by 40% because of the new compliance requirements coming in March. John pushed back, said we should wait until we know the exact requirements. Decision: approved 20% increase now, revisit in Feb. Also discussed the customer portal redesign - 3 complaints this week about the login flow. Mobile app crashes are up 15% since the last release. Action items: Mike to get vendor quotes by Friday, Priya to draft the compliance timeline, Elena to schedule the customer advisory board meeting.\u201d</em>" },
+                    { title: "Paste into Claude with the magic prompt", desc: "Open Claude and paste the notes above, then add this prompt:<br><br><code>Here are my rough meeting notes. Turn these into 3 stakeholder updates:\n1. A 200-word EXECUTIVE SUMMARY for leadership (focus on decisions, risks, and budget impact)\n2. A detailed ENGINEERING UPDATE (focus on technical issues, action items with owners, and timelines)\n3. A CUSTOMER-FACING UPDATE (plain English, focus on improvements coming, no internal details)\n\nMake each one polished and ready to send.</code>" },
+                    { title: "Read all three outputs", desc: "Notice how each version emphasizes different things from the same notes. The exec summary leads with the budget decision. The engineering update lists the mobile crash issue with owners. The customer update talks about \u2018improvements to the login experience.\u2019" },
+                    { title: "Refine one of them", desc: "Try: \u2018Make the executive summary shorter and add a red/yellow/green status\u2019 or \u2018Add a timeline table to the engineering update\u2019 or \u2018Make the customer update warmer and more conversational.\u2019" },
+                    { title: "Try it with YOUR notes", desc: "Have meeting notes from this week? Paste them in with the same prompt. See what happens with real content." }
+                ],
+                copyPrompt: "Here are my rough meeting notes. Turn these into 3 stakeholder updates:\n1. A 200-word EXECUTIVE SUMMARY for leadership (focus on decisions, risks, and budget impact)\n2. A detailed ENGINEERING UPDATE (focus on technical issues, action items with owners, and timelines)\n3. A CUSTOMER-FACING UPDATE (plain English, focus on improvements coming, no internal details)\n\nMake each one polished and ready to send.",
+                terminalTitle: "Claude \u2014 Stakeholder Updates",
+                terminal: '<div><span class="terminal-label">[You]</span> Here are my rough meeting notes from Q4 planning. Turn these into 3 stakeholder updates: 1) Executive summary for leadership 2) Engineering team update 3) Customer-facing announcement. Make each one polished and ready to send.</div><div class="terminal-output" style="margin-top: 1rem;"><span class="terminal-ai-label">[Claude]</span><br><br><strong style="color: #fff;">1. Executive Summary</strong><br><span style="color: #FFBD2E;">Status: YELLOW</span><br><br>Q4 planning approved a 20% infrastructure budget increase to address upcoming March compliance requirements. Full 40% request deferred pending requirements clarity, with February revisit scheduled. Customer portal reliability declining \u2014 3 login complaints and 15% mobile crash increase require immediate engineering attention. Key risk: compliance timeline is tight if Feb review delays the remaining budget approval...<br><br><strong style="color: #fff;">2. Engineering Update</strong><br><br><strong style="color: #ccc;">Priority Issues:</strong><br>\u2022 Mobile crash rate +15% since v2.4 release \u2014 needs root cause analysis ASAP<br>\u2022 Customer portal login flow \u2014 3 complaints this week, UX review needed<br>\u2022 Infra budget: 20% approved now, plan for compliance work<br><br><strong style="color: #ccc;">Action Items:</strong><br>\u2022 Mike: Vendor quotes for infra by Friday<br>\u2022 Priya: Compliance timeline draft by EOW<br>\u2022 Elena: Customer advisory board scheduling...<br><br><strong style="color: #fff;">3. Customer Update</strong><br><br>We\u2019re investing in making your experience better. Based on your feedback, we\u2019re prioritizing improvements to the login flow and mobile app stability. You\u2019ll see updates rolling out over the coming weeks...</div>',
+                exerciseBadge: "10 minutes",
+                exercise: [
+                    "Copy the sample meeting notes from Step 1",
+                    "Paste them into Claude with the 3-audience prompt",
+                    "Read all 3 outputs \u2014 notice how each is tailored differently",
+                    "Refine one: ask Claude to adjust the tone, add a table, or change the format",
+                    "Try with your OWN meeting notes from this week"
+                ],
+                quickRef: [
+                    { key: "Executive update", desc: "Short, decisions + risks + budget impact" },
+                    { key: "Engineering update", desc: "Technical details, action items with owners" },
+                    { key: "Customer update", desc: "Plain English, no internal details, positive framing" },
+                    { key: "Red/Yellow/Green", desc: "Add status color to any update for quick scanning" }
+                ],
+                tipTitle: "Pro Tip",
+                tipText: "This works for ANY content, not just meeting notes. Try it with: project updates, incident reports, quarterly reviews, or even email threads. The skill is <strong>audience adaptation</strong> \u2014 same information, different packaging."
+            },
+            3: {
+                badge: "Activity 2 - 15 Minutes",
+                title: "Research Any Market, Get a Real Report",
+                subtitle: "Watch AI search the web and build you an interactive HTML file you can share",
+                analogy: 'Before a big presentation, you spend hours Googling competitors, reading articles, copying data into slides. Now imagine a <strong>research analyst who does all of that in 3 minutes</strong> and hands you a polished, shareable HTML report you can open in your browser. Not just text in a chat \u2014 an actual file.',
+                concepts: [
+                    { icon: "\ud83c\udf10", title: "Live Web Research", desc: "Claude searches the web in real-time, reads company pages, and pulls current data." },
+                    { icon: "\ud83d\udcc4", title: "Real File Output", desc: "Not just chat \u2014 Claude generates an actual HTML file you can open in your browser and share." },
+                    { icon: "\ud83d\udcca", title: "Comparison Tables", desc: "Automatic competitive matrices, feature comparisons, and market positioning analysis." },
+                    { icon: "\ud83c\udfaf", title: "Strategic Insights", desc: "Not just facts \u2014 you get implications, opportunities, and recommended actions." }
+                ],
+                steps: [
+                    { title: "Pick a market or industry to research", desc: "Choose something relevant to your work, OR use our sample: <em>\u2018AI-powered customer service tools\u2019</em> or <em>\u2018water utility technology companies\u2019</em> or any industry you\u2019re curious about." },
+                    { title: "Open Claude with web access", desc: "On <strong>claude.ai</strong>, make sure web search is enabled (click the globe icon). In <strong>Claude Code</strong>, web search works automatically." },
+                    { title: "Write the research + report prompt", desc: "Type this (replace the bracketed parts):<br><br><code>Research the [your industry] market. Identify the top 5-7 companies, their key products, pricing, strengths, and weaknesses. Then create an interactive HTML file called market-report.html that includes:\n- Executive summary\n- Market landscape overview\n- Competitive comparison table\n- Key trends and opportunities\n- Strategic recommendations\nMake it visually polished with a professional color scheme, styled tables, and clear section headers. I want to open this in my browser and share it with my team.</code>" },
+                    { title: "Watch it work", desc: "Claude will run multiple web searches, read company pages and articles, synthesize the findings, and then WRITE an actual HTML file. This is what makes Claude Code different from a regular chatbot \u2014 it creates real artifacts." },
+                    { title: "Open the report", desc: "Open market-report.html in your browser. You now have a professional competitive brief that took 3 minutes instead of 3 hours. Try asking Claude to add a section or update a comparison." }
+                ],
+                copyPrompt: "Research the [your industry] market. Identify the top 5-7 companies, their key products, pricing, strengths, and weaknesses. Then create an interactive HTML file called market-report.html that includes:\n- Executive summary\n- Market landscape overview\n- Competitive comparison table\n- Key trends and opportunities\n- Strategic recommendations\nMake it visually polished with a professional color scheme, styled tables, and clear section headers. I want to open this in my browser and share it with my team.",
+                terminalTitle: "Claude \u2014 Market Research + HTML Report",
+                terminal: '<div><span class="terminal-label">[You]</span> Research the AI-powered customer service tools market. Identify the top 5-7 companies, their products, pricing, strengths and weaknesses. Create an interactive HTML file called market-report.html with executive summary, competitive comparison table, key trends, and strategic recommendations. Make it visually polished \u2014 I want to open this in my browser and share it with my team.</div><div class="terminal-output" style="margin-top: 1rem;"><span style="color: #6A9955;">\ud83d\udd0d Searching: "AI customer service platforms 2025 market leaders"...</span><br><span style="color: #6A9955;">\ud83d\udd0d Searching: "Zendesk AI vs Intercom vs Freshdesk comparison"...</span><br><span style="color: #6A9955;">\ud83d\udd0d Searching: "AI customer service market size trends 2025"...</span><br><span style="color: #6A9955;">\ud83d\udcc4 Reading zendesk.com/ai...</span><br><span style="color: #6A9955;">\ud83d\udcc4 Reading intercom.com/ai-agent...</span><br><br><span class="terminal-ai-label">[Claude]</span><br><br>I\u2019ve researched the AI customer service market and created your report.<br><br>\u2022 <strong>7 major players</strong> identified with full comparison<br>\u2022 Market growing at 24% CAGR<br>\u2022 Key trend: autonomous resolution replacing ticket deflection<br><br>\ud83d\udcc4 <strong>Written to: market-report.html</strong><br><br>Open it in your browser to see the full interactive report with comparison tables and strategic recommendations.</div>',
+                exerciseBadge: "10 minutes",
+                exercise: [
+                    "Pick your market/industry (or use the AI customer service example)",
+                    "Paste the research + report prompt into Claude",
+                    "Watch Claude search, read, and synthesize live",
+                    "Open the generated HTML file in your browser",
+                    "Ask Claude to add a section: 'Add a pricing comparison table' or 'Add a SWOT analysis'"
+                ],
+                quickRef: [
+                    { key: "Web search", desc: "Claude searches live \u2014 make sure web access is enabled" },
+                    { key: "HTML output", desc: "Claude writes real files \u2014 not just chat text" },
+                    { key: "open file.html", desc: "Open generated reports in your browser" },
+                    { key: "Iterate", desc: "\u2018Add a section on...\u2019 or \u2018Update the comparison with...\u2019" }
+                ],
+                tipTitle: "The Big Difference",
+                tipText: "Regular chatbots give you text in a chat window. Claude Code generates <strong>real files</strong> \u2014 HTML reports, spreadsheets, presentations. This is the difference between \u2018AI as a search engine\u2019 and \u2018AI as a research analyst who delivers a finished product.\u2019"
+            },
+            4: {
+                badge: "Activity 3 - 15 Minutes",
+                title: "Drop a Spreadsheet, Get a Dashboard",
+                subtitle: "Upload a CSV and get a comprehensive interactive HTML report with charts",
+                analogy: 'You have a spreadsheet. Maybe it\u2019s budget data, customer tickets, or operations metrics. You need to \u201cmake sense of it\u201d for a meeting tomorrow. Normally that\u2019s 2 hours in Excel building pivot tables and charts. What if you could <strong>drop the file and get a full interactive dashboard in 90 seconds</strong>?',
+                concepts: [
+                    { icon: "\ud83d\udcc1", title: "Any Spreadsheet", desc: "CSV, Excel, or any tabular data \u2014 just upload it or point Claude at it." },
+                    { icon: "\ud83d\udd0d", title: "Automatic Profiling", desc: "Claude checks data quality, finds patterns, spots anomalies \u2014 things you\u2019d miss manually." },
+                    { icon: "\ud83d\udcca", title: "Interactive Charts", desc: "Not static images \u2014 real interactive HTML charts you can hover, filter, and explore." },
+                    { icon: "\ud83d\udcdd", title: "Executive Summary", desc: "Plain-English findings and recommendations \u2014 ready to paste into a presentation." }
+                ],
+                steps: [
+                    { title: "Download the sample data", desc: "Download this sales dataset to your working folder:<br><br><strong>In your terminal, run:</strong><br><code>curl -o sales_data.csv https://raw.githubusercontent.com/Kianoush-h/Analysis-of-Sales-Data/master/data/sales_data_sample.csv</code><br><br>This is a real sales dataset: <strong>2,823 orders</strong> across 3 years with revenue, customers, territories, product lines, and deal sizes. Plenty for Claude to find interesting patterns in.<br><br><em>Or use your own spreadsheet from work \u2014 even better.</em>" },
+                    { title: "Upload or point Claude at the file", desc: "In <strong>claude.ai</strong>: Click the attach button (paperclip) and upload the file.<br>In <strong>Claude Code</strong>: Just reference the file path in your prompt." },
+                    { title: "Write the analysis + dashboard prompt", desc: "Type:<br><br><code>Analyze sales_data.csv completely. Create a comprehensive HTML report called dashboard.html that includes:\n- Executive summary with top 3 findings\n- Data quality assessment\n- Key metrics with interactive charts (use Chart.js)\n- Sales by territory, product line, and deal size\n- Year-over-year trend analysis\n- Top customers and revenue concentration\n- Actionable recommendations\nMake it visually professional with a dark theme, responsive layout, and charts I can interact with. This needs to be ready for a leadership presentation.</code>" },
+                    { title: "Open the dashboard", desc: "Open dashboard.html in your browser. You\u2019ll see an interactive report with real charts built from your actual data. Hover over charts for details, scroll through findings." },
+                    { title: "Refine it", desc: "Try: \u2018Add a chart showing top 10 customers by revenue\u2019 or \u2018Show me which product lines are declining year over year\u2019 or \u2018Add a section on deal size distribution by territory.\u2019" }
+                ],
+                copyPrompt: "Analyze sales_data.csv completely. Create a comprehensive HTML report called dashboard.html that includes:\n- Executive summary with top 3 findings\n- Data quality assessment\n- Key metrics with interactive charts (use Chart.js)\n- Sales by territory, product line, and deal size\n- Year-over-year trend analysis\n- Top customers and revenue concentration\n- Actionable recommendations\nMake it visually professional with a dark theme, responsive layout, and charts I can interact with. This needs to be ready for a leadership presentation.",
+                terminalTitle: "Claude \u2014 Data Analysis + HTML Dashboard",
+                terminal: '<div><span class="terminal-label">[You]</span> Analyze sales_data.csv completely. Create a comprehensive HTML report called dashboard.html with executive summary, interactive charts (Chart.js), sales by territory and product line, year-over-year trends, top customers, and recommendations. Professional dark theme, presentation-ready.</div><div class="terminal-output" style="margin-top: 1rem;"><span class="terminal-ai-label">[Claude]</span><br><br>I\u2019ve analyzed 2,823 sales orders across 2003\u20132005. Here are the key findings:<br><br><strong style="color: #51cf66;">\u2705 Revenue:</strong> $10.03M total \u2014 Classic Cars dominates at 39% of revenue<br><strong style="color: #FF6B6B;">\u26a0\ufe0f Concentration risk:</strong> Top 5 customers account for 28% of all revenue<br><strong style="color: #FFBD2E;">\u26a0\ufe0f Trend:</strong> 2005 data shows Q1\u2013Q2 only \u2014 significant drop vs prior years (incomplete year or declining sales?)<br><strong style="color: #51cf66;">\u2705 Territory:</strong> EMEA leads with 42% of orders, NA shows highest avg deal size<br><br>\ud83d\udcca <strong>8 interactive charts</strong> generated<br>\ud83d\udcc4 <strong>Written to: dashboard.html</strong><br><br>Open in your browser for the full interactive dashboard.</div>',
+                exerciseBadge: "10 minutes",
+                exercise: [
+                    "Download sales_data.csv using the curl command in your terminal",
+                    "Paste the dashboard prompt into Claude Code",
+                    "Open dashboard.html in your browser and explore the charts",
+                    "Ask Claude to add a specific chart: 'Add a chart showing top 10 customers by revenue'",
+                    "Try with your OWN data file if you brought one"
+                ],
+                quickRef: [
+                    { key: "sample-data.csv", desc: "Download link in Step 1 above" },
+                    { key: "Chart.js", desc: "JavaScript library Claude uses for interactive charts" },
+                    { key: "dashboard.html", desc: "Open in browser to see your report" },
+                    { key: "Add a chart", desc: "\u2018Add a [type] chart showing [metric]\u2019" }
+                ],
+                tipTitle: "Pro Tip",
+                tipText: "The more specific your prompt, the better the dashboard. Try adding: \u2018Highlight any department more than 10% over budget in red\u2019 or \u2018Add month-over-month trend arrows\u2019 or \u2018Include a recommendations section with specific actions for each department.\u2019"
+            },
+            5: {
+                badge: "Activity 4 - 15 Minutes",
+                title: "Unlock 50+ AI Skills in One Step",
+                subtitle: "Install all Anthropic knowledge-work plugins and learn to use them",
+                analogy: 'Everything you\u2019ve done today used general prompts. But Anthropic has built <strong>50+ specialized AI skills</strong> \u2014 for product managers, salespeople, data analysts, marketers, lawyers, finance teams, and more. Each skill teaches Claude the best practices, templates, and workflows for that specific task. It\u2019s like giving Claude a PhD in your job function.',
+                concepts: [
+                    { icon: "\ud83d\udd0c", title: "11 Plugins, 50+ Skills", desc: "Product Management, Sales, Data, Marketing, Legal, Finance, Customer Support, and more." },
+                    { icon: "\ud83d\udcac", title: "Slash Commands", desc: "Type /write-spec, /call-prep, /explore-data \u2014 instant access to expert workflows." },
+                    { icon: "\ud83e\udde0", title: "Built-In Best Practices", desc: "Each skill encodes expert knowledge: PRD structure, research methodology, analysis frameworks." },
+                    { icon: "\ud83d\ude80", title: "One Link to Install", desc: "Drop a single GitHub link into Claude and it installs everything for you." }
+                ],
+                steps: [
+                    { title: "Drop the link into Claude", desc: "Open Claude Code in your terminal and paste this:<br><br><code>Help me install ALL the plugins from this repo: https://github.com/anthropics/knowledge-work-plugins</code><br><br>Claude will read the repo and walk you through installing every plugin. Follow its instructions." },
+                    { title: "See what you just unlocked", desc: "Once installed, you now have skills for:<br><br>\u2022 <strong>Product Management</strong>: Write specs, plan roadmaps, synthesize research, stakeholder updates<br>\u2022 <strong>Sales</strong>: Account research, call prep, pipeline review, outreach drafting<br>\u2022 <strong>Data</strong>: Write queries, explore data, build dashboards, validate results<br>\u2022 <strong>Marketing</strong>: Content creation, campaign planning, competitive briefs<br>\u2022 <strong>Legal</strong>: Contract review, NDA triage, compliance navigation<br>\u2022 <strong>Finance</strong>: Journal entries, reconciliation, financial statements<br>\u2022 <strong>Customer Support</strong>: Ticket triage, response drafting, knowledge base articles<br>\u2022 <strong>And more...</strong> Enterprise search, bio-research, productivity" },
+                    { title: "Try the PRD skill (Product Management demo)", desc: "Let\u2019s test one. Type:<br><br><code>/product-management:write-spec</code><br><br>Claude will ask what feature you want to spec. Try: <em>\u201cWe need to add a customer self-service portal where users can view their account, pay bills, and submit service requests without calling our office.\u201d</em><br><br>Watch Claude generate a full PRD with problem statement, user stories, prioritized requirements (P0/P1/P2), success metrics, and open questions." },
+                    { title: "Explore the PRD output", desc: "Notice the structure Claude used:<br>\u2022 <strong>Problem Statement</strong> \u2014 grounded in evidence, not assumptions<br>\u2022 <strong>User Stories</strong> \u2014 \u201cAs a [user], I want [thing] so that [benefit]\u201d<br>\u2022 <strong>Requirements</strong> \u2014 P0 (must-have), P1 (should-have), P2 (future)<br>\u2022 <strong>Success Metrics</strong> \u2014 specific, measurable targets<br>\u2022 <strong>Open Questions</strong> \u2014 what needs answers before building<br><br>This isn\u2019t random AI text. It follows real PM best practices because the plugin taught Claude the framework." },
+                    { title: "Browse more commands", desc: "Try any of these:<br><br><code>/product-management:stakeholder-update</code> \u2014 Generate a status update<br><code>/product-management:competitive-brief</code> \u2014 Competitive analysis<br><code>/sales:call-prep</code> \u2014 Prep for a sales meeting<br><code>/data:explore-data</code> \u2014 Analyze any dataset<br><br>Each command triggers a specialized workflow with expert-level knowledge built in." }
+                ],
+                copyPrompt: "Help me install ALL the plugins from this repo: https://github.com/anthropics/knowledge-work-plugins",
+                terminalTitle: "Claude \u2014 Install Plugins + Write a PRD",
+                terminal: '<div><span class="terminal-label">[You]</span> Help me install ALL the plugins from this repo: https://github.com/anthropics/knowledge-work-plugins</div><div class="terminal-output" style="margin-top: 0.5rem;"><span style="color: #6A9955;">Reading repository...</span><br><span style="color: #6A9955;">Found 11 plugins. Installing...</span><br>\u2705 product-management (6 skills, 6 commands)<br>\u2705 sales (6 skills, 3 commands)<br>\u2705 data (7 skills, 6 commands)<br>\u2705 marketing (5 skills, 4 commands)<br>\u2705 legal (4 skills, 3 commands)<br>\u2705 finance (5 skills, 4 commands)<br>\u2705 customer-support (5 skills, 4 commands)<br>\u2705 productivity (3 skills, 2 commands)<br>\u2705 enterprise-search (2 skills, 1 command)<br>\u2705 bio-research (3 skills, 2 commands)<br><strong style="color: #fff;">All 10 plugins installed! 46 skills and 35 commands now available.</strong></div><div style="margin-top: 1.5rem;"><span class="terminal-label">[You]</span> /product-management:write-spec</div><div class="terminal-output" style="margin-top: 0.5rem;"><span class="terminal-ai-label">[Claude]</span> What feature or problem are you speccing out?</div><div style="margin-top: 0.5rem;"><span class="terminal-label">[You]</span> Customer self-service portal for viewing accounts, paying bills, and submitting service requests</div><div class="terminal-output" style="margin-top: 0.5rem;"><span class="terminal-ai-label">[Claude]</span><br><br><strong style="color: #fff;"># PRD: Customer Self-Service Portal</strong><br><br><strong style="color: #ccc;">Problem Statement</strong><br>Customers currently must call during business hours for basic account tasks, creating 2,400+ monthly call center contacts. 68% of these are routine transactions that could be self-served...<br><br><strong style="color: #ccc;">P0 Requirements (Must-Have)</strong><br>\u2022 Account dashboard with balance, usage history, and payment status<br>\u2022 Online bill payment with saved payment methods<br>\u2022 Service request submission with status tracking...<br><br><span style="color: #6A9955;">[Full PRD with user stories, P1/P2 requirements, success metrics, and open questions...]</span></div>',
+                exerciseBadge: "12 minutes",
+                exercise: [
+                    "Paste the GitHub link into Claude and install all plugins",
+                    "Run /product-management:write-spec with the self-service portal idea (or your own)",
+                    "Read the PRD \u2014 notice the structure and best practices built in",
+                    "Try one more command: /product-management:stakeholder-update or /sales:call-prep",
+                    "Browse the plugin list and find one that matches YOUR role"
+                ],
+                quickRef: [
+                    { key: "/write-spec", desc: "Write a PRD from a feature idea" },
+                    { key: "/stakeholder-update", desc: "Generate a status update for any audience" },
+                    { key: "/competitive-brief", desc: "Competitive analysis brief" },
+                    { key: "/call-prep", desc: "Prep for a sales or client meeting" },
+                    { key: "/explore-data", desc: "Analyze any dataset" }
+                ],
+                tipTitle: "The Takeaway",
+                tipText: "You now have <strong>50+ expert-level AI skills</strong> installed. Each one encodes real best practices \u2014 not generic AI responses. The /write-spec command doesn\u2019t just \u2018write something\u2019 \u2014 it follows the same PRD framework used by top product teams (INVEST user stories, MoSCoW prioritization, Given/When/Then acceptance criteria). That\u2019s the power of plugins."
+            },
+            6: {
+                badge: "Wrap-Up - 5 Minutes",
+                title: "What\u2019s Next: Your AI Workflow",
+                subtitle: "You just learned 4 skills. Here\u2019s how to use them on Monday.",
+                analogy: 'You now know four powerful AI capabilities: <strong>audience-adapted writing</strong>, <strong>live web research with file output</strong>, <strong>data analysis with interactive dashboards</strong>, and <strong>50+ specialized skills via plugins</strong>. The question isn\u2019t \u201cshould I use AI?\u201d It\u2019s <strong>\u201cwhich of my tasks can I do 10x faster now?\u201d</strong>',
+                concepts: [
+                    { icon: "\ud83d\udcdd", title: "Stakeholder Updates", desc: "Paste messy notes \u2192 get polished updates for any audience. Use this every week." },
+                    { icon: "\ud83d\udd0d", title: "Research Reports", desc: "Ask Claude to research anything \u2192 get a real HTML file you can share." },
+                    { icon: "\ud83d\udcca", title: "Data Dashboards", desc: "Upload any spreadsheet \u2192 get interactive charts and insights." },
+                    { icon: "\ud83d\udd0c", title: "50+ Plugin Skills", desc: "PRDs, call prep, competitive briefs, contract review \u2014 and you can customize them." }
+                ],
+                steps: [
+                    { title: "Pick your Monday task", desc: "What\u2019s on your plate this week? A meeting to prep for? A report to write? Data to analyze? <strong>Pick one task you\u2019ll use AI for on Monday.</strong>" },
+                    { title: "Write your Monday prompt now", desc: "Type the prompt you\u2019ll actually use. Don\u2019t hit enter \u2014 just have it ready. Having a specific prompt written down makes you 3x more likely to actually use it." },
+                    { title: "Customize your plugins (optional)", desc: "The plugins you installed are starting points. You can edit the skill files to add your company\u2019s terminology, your team\u2019s processes, and your specific tools. The skills are just markdown files \u2014 no code required." },
+                    { title: "Join the community", desc: "Reply to Travis\u2019s follow-up email and tell him what happened when you tried it on Monday. There\u2019s a community of professionals figuring this out together, and Travis hosts events with Anthropic in Orange County." }
+                ],
+                copyPrompt: "",
+                terminalTitle: "Your Monday Morning",
+                terminal: '<div><span class="terminal-label">[You, Monday morning]</span><br>claude "Here are my notes from the leadership meeting. Turn these into an executive summary with red/yellow/green status and action items with owners."</div><div class="terminal-output" style="margin-top: 1rem;"><span class="terminal-ai-label">[Claude]</span><br><br><strong style="color: #51cf66;">Status: GREEN</strong><br><br>And just like that, you saved an hour.<br>You used one of your four skills.<br>You did it without Travis.<br>You did it without this room.<br><br>That is the test.</div>',
+                exerciseBadge: "Reflect",
+                exercise: [
+                    "Write down: What is the FIRST task I will use AI for this week?",
+                    "Write down: Which of the 4 skills will I use most?",
+                    "Write your Monday prompt \u2014 have it ready to go",
+                    "Bookmark this page for reference",
+                    "Reply to Travis\u2019s follow-up email with your Monday result"
+                ],
+                quickRef: [
+                    { key: "Your 4 Skills", desc: "Stakeholder updates, market research, data dashboards, plugin skills" },
+                    { key: "The Pattern", desc: "Tell Claude what you have. Tell it what you need. Tell it what format." },
+                    { key: "Plugins repo", desc: "github.com/anthropics/knowledge-work-plugins" },
+                    { key: "Monday Test", desc: "Can you do this without Travis? Yes. You did it 4 times today." }
+                ],
+                tipTitle: "The Key Insight",
+                tipText: "The difference between people who \u2018tried AI once\u2019 and people who use it daily is one thing: <strong>they tried it on their real work</strong>. You have the tools, the plugins, and 4 proven techniques. Open your terminal on Monday and use one."
+            }
+        };
+
+        let currentModule = 1;
+        const totalModules = 6;
+
+        function renderModule(moduleNum) {
+            const mod = modules[moduleNum];
+            if (!mod) return;
+
+            currentModule = moduleNum;
+
+            document.getElementById('lessonBadge').textContent = mod.badge;
+            document.getElementById('lessonTitle').textContent = mod.title;
+            document.getElementById('lessonSubtitle').textContent = mod.subtitle;
+
+            document.getElementById('progressFill').style.width = ((moduleNum / totalModules) * 100) + '%';
+            document.getElementById('progressText').textContent = 'Module ' + moduleNum + ' of ' + totalModules;
+
+            let html = '';
+
+            html += '<div class="analogy-box">';
+            html += '<div class="analogy-header"><span>&#128161;</span><span>Think of it this way...</span></div>';
+            html += '<p class="analogy-text">' + mod.analogy + '</p>';
+            html += '</div>';
+
+            html += '<h2 class="section-title"><span>&#127919;</span><span>What You\'ll Learn</span></h2>';
+            html += '<div class="concept-grid">';
+            mod.concepts.forEach(function(c) {
+                html += '<div class="concept-card">';
+                html += '<div class="concept-icon">' + c.icon + '</div>';
+                html += '<h3 class="concept-title">' + c.title + '</h3>';
+                html += '<p class="concept-desc">' + c.desc + '</p>';
+                html += '</div>';
+            });
+            html += '</div>';
+
+            html += '<div class="steps-section">';
+            html += '<h2 class="section-title"><span>&#128203;</span><span>Step by Step</span></h2>';
+            html += '<ol class="step-list">';
+            mod.steps.forEach(function(s, i) {
+                html += '<li class="step-item">';
+                html += '<span class="step-number">' + (i + 1) + '</span>';
+                html += '<div class="step-content"><h4>' + s.title + '</h4><p>' + s.desc + '</p></div>';
+                html += '</li>';
+            });
+            html += '</ol>';
+            html += '</div>';
+
+            html += '<h2 class="section-title"><span>&#128187;</span><span>See It In Action</span></h2>';
+
+            if (mod.copyPrompt) {
+                html += '<div style="background: #FFF8F0; border: 2px solid #E8824F; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem;">';
+                html += '<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">';
+                html += '<span style="font-weight: 700; color: #E8824F; font-size: 0.9rem;">COPY THIS PROMPT</span>';
+                html += '<button onclick="copyPromptText()" style="background: #E8824F; color: white; border: none; padding: 0.4rem 1rem; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600;" id="copyPromptBtn">&#128203; Copy</button>';
+                html += '</div>';
+                html += '<pre style="background: #1E1E1E; color: #D4D4D4; padding: 1rem; border-radius: 8px; white-space: pre-wrap; word-wrap: break-word; font-size: 0.85rem; line-height: 1.5; margin: 0; font-family: \'SF Mono\', Monaco, monospace;">' + mod.copyPrompt.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</pre>';
+                html += '</div>';
+            }
+
+            html += '<div class="terminal-section" role="region" aria-label="Example conversation">';
+            html += '<div class="terminal-header">';
+            html += '<span class="terminal-dot red"></span>';
+            html += '<span class="terminal-dot yellow"></span>';
+            html += '<span class="terminal-dot green"></span>';
+            html += '<span class="terminal-title">' + mod.terminalTitle + '</span>';
+            html += '</div>';
+            html += '<div class="terminal-body">' + mod.terminal + '</div>';
+            html += '</div>';
+
+            if (mod.copyPrompt) {
+                html += '<button class="try-it-btn" onclick="copyPromptText()"><span>&#128203;</span><span>Copy Prompt to Clipboard</span></button>';
+            }
+
+            html += '<div class="exercise-section" style="margin-top: 2rem;">';
+            html += '<div class="exercise-header">';
+            html += '<span>&#9999;&#65039;</span>';
+            html += '<h3 class="exercise-title">Hands-On Exercise</h3>';
+            html += '<span class="exercise-badge">' + mod.exerciseBadge + '</span>';
+            html += '</div>';
+            html += '<p style="margin-bottom: 1rem;">Try these now:</p>';
+            html += '<ul class="exercise-tasks">';
+            mod.exercise.forEach(function(e) {
+                html += '<li class="exercise-task">';
+                html += '<span class="task-checkbox" onclick="toggleTask(this)"></span>';
+                html += '<span class="task-text">' + e + '</span>';
+                html += '</li>';
+            });
+            html += '</ul>';
+            html += '</div>';
+
+            document.getElementById('lessonBody').innerHTML = html;
+
+            renderSidebar(mod);
+
+            var prevBtn = document.getElementById('prevBtn');
+            var nextBtn = document.getElementById('nextBtn');
+            prevBtn.disabled = (moduleNum === 1);
+            if (moduleNum === totalModules) {
+                nextBtn.innerHTML = '<span>Finish Workshop</span><span>&#127881;</span>';
+            } else {
+                nextBtn.innerHTML = '<span>Next Activity</span><span>&#8594;</span>';
+            }
+
+            document.querySelectorAll('.module-link[data-module]').forEach(function(link) {
+                link.classList.remove('active');
+                if (parseInt(link.dataset.module) === moduleNum) {
+                    link.classList.add('active');
+                }
+            });
+
+            document.querySelector('.content-main').scrollTop = 0;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderSidebar(mod) {
+            var html = '';
+
+            html += '<div class="ref-section">';
+            html += '<h2 class="ref-title"><span>&#9000;&#65039;</span><span>Quick Reference</span></h2>';
+            mod.quickRef.forEach(function(r) {
+                html += '<div class="cheat-item">';
+                html += '<code class="cheat-key">' + r.key + '</code>';
+                html += '<span class="cheat-desc">' + r.desc + '</span>';
+                html += '</div>';
+            });
+            html += '</div>';
+
+            if (mod.tipTitle && mod.tipText) {
+                html += '<div class="ref-section">';
+                html += '<div class="tip-box">';
+                html += '<div class="tip-title">&#128161; ' + mod.tipTitle + '</div>';
+                html += '<p class="tip-text">' + mod.tipText + '</p>';
+                html += '</div>';
+                html += '</div>';
+            }
+
+            html += '<div class="ref-section">';
+            html += '<h2 class="ref-title"><span>&#128680;</span><span>Stuck? Try This</span></h2>';
+            html += '<ol style="font-size: 0.875rem; padding-left: 1.25rem; color: var(--text-muted);">';
+            html += '<li style="margin-bottom: 0.5rem;">Ask your buddy (the person next to you)</li>';
+            html += '<li style="margin-bottom: 0.5rem;">If you are both stuck, raise your hand and say "stuck"</li>';
+            html += '<li style="margin-bottom: 0.5rem;">Re-read the prompt example in the terminal above</li>';
+            html += '<li>Remember the pattern: tell Claude what you have, tell it what you need</li>';
+            html += '</ol>';
+            html += '</div>';
+
+            document.getElementById('sidebarRight').innerHTML = html;
+        }
+
+        document.querySelectorAll('.module-link[data-module]').forEach(function(link) {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                var num = parseInt(link.dataset.module);
+                if (num) renderModule(num);
+            });
+        });
+
+        function nextModule() {
+            if (currentModule < totalModules) {
+                renderModule(currentModule + 1);
+            } else {
+                showCompletionMessage();
+            }
+        }
+
+        function prevModule() {
+            if (currentModule > 1) {
+                renderModule(currentModule - 1);
+            }
+        }
+
+        function toggleTask(checkbox) {
+            checkbox.classList.toggle('checked');
+            if (checkbox.classList.contains('checked')) {
+                checkbox.innerHTML = '&#10003;';
+            } else {
+                checkbox.innerHTML = '';
+            }
+        }
+
+        function copyPromptText() {
+            var mod = modules[currentModule];
+            if (!mod.copyPrompt) return;
+            var text = mod.copyPrompt;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    var btn = document.getElementById('copyPromptBtn');
+                    if (btn) {
+                        var original = btn.innerHTML;
+                        btn.innerHTML = '&#10004; Copied!';
+                        setTimeout(function() { btn.innerHTML = original; }, 2000);
+                    }
+                    var btn2 = document.querySelector('.try-it-btn');
+                    if (btn2) {
+                        var orig2 = btn2.innerHTML;
+                        btn2.innerHTML = '<span>&#10004;</span><span>Copied!</span>';
+                        setTimeout(function() { btn2.innerHTML = orig2; }, 2000);
+                    }
+                });
+            } else {
+                var textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function copyToClipboard() {
+            var mod = modules[currentModule];
+            var tmp = document.createElement('div');
+            tmp.innerHTML = mod.terminal;
+            var text = tmp.textContent || tmp.innerText;
+            text = text.replace(/\s+/g, ' ').trim();
+
+            var parts = text.split('[You]');
+            if (parts.length > 1) {
+                var userPrompt = parts[1].split('[Claude]')[0].trim();
+                text = userPrompt;
+            }
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(function() {
+                    var btn = document.querySelector('.try-it-btn');
+                    var original = btn.innerHTML;
+                    btn.innerHTML = '<span>&#10004;</span><span>Copied!</span>';
+                    setTimeout(function() { btn.innerHTML = original; }, 2000);
+                });
+            } else {
+                var textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function showCompletionMessage() {
+            var message = document.createElement('div');
+            message.style.cssText = 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--surface); padding: 3rem; border-radius: 12px; box-shadow: var(--shadow-lg); text-align: center; max-width: 500px; z-index: 1000;';
+            message.innerHTML = '<h2 style="font-size: 1.75rem; margin-bottom: 1rem;">&#127881; Congratulations!</h2><p style="margin-bottom: 1.5rem; color: var(--text-muted);">You completed all 4 exercises and learned your 4 skills:</p><ul style="list-style: none; padding: 0; margin-bottom: 2rem; text-align: left;"><li style="padding: 0.5rem 0;">&#10004; File processing</li><li style="padding: 0.5rem 0;">&#10004; Folder synthesis</li><li style="padding: 0.5rem 0;">&#10004; Parallel delegation</li><li style="padding: 0.5rem 0;">&#10004; Project memory</li></ul><p style="font-weight: 600; margin-bottom: 1rem;">Remember: Tell Claude what you have. Tell it what you need.</p><p style="color: var(--text-muted);">Check your email tomorrow for next steps.</p><button onclick="this.parentElement.remove()" style="margin-top: 1.5rem; background: var(--primary); color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer;">Close</button>';
+
+            var overlay = document.createElement('div');
+            overlay.style.cssText = 'position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); z-index: 999;';
+            overlay.onclick = function() {
+                document.body.removeChild(overlay);
+                document.body.removeChild(message);
+            };
+
+            document.body.appendChild(overlay);
+            document.body.appendChild(message);
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' && e.ctrlKey) {
+                nextModule();
+            } else if (e.key === 'ArrowLeft' && e.ctrlKey) {
+                prevModule();
+            }
+        });
+
+        renderModule(1);
+    </script>
+</body>
+</html>

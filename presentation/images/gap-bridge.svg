@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="1080" fill="#0a0a0a"/>
+  <rect x="0" y="648" width="672" height="432" fill="#1a1a1a" opacity="0.5"/>
+  <rect x="1248" y="648" width="672" height="432" fill="#D97757" opacity="0.3"/>
+  <path d="M 672,648 Q 960,432 1248,648"
+        stroke="#D97757" stroke-width="6" fill="none"/>
+  <text x="17%" y="80%" text-anchor="middle" fill="#606060" font-size="18">Basic AI</text>
+  <text x="83%" y="80%" text-anchor="middle" fill="#D97757" font-size="18">Advanced AI</text>
+</svg>
